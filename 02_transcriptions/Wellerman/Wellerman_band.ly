@@ -8,7 +8,7 @@
   tagline = \markup {
     \column {
       "The Wellerman"
-      "For Band"
+      "Homeschool Groove Concert Band"
       "Summerland, BC 2026"
     }
   }
@@ -16,19 +16,22 @@
 
 % TRUMPET
 trumpetpickup = \relative c' {
+  \transposition bes
   r2 r4 r8 d8 
 }
 trumpetverse = \relative c' {
+  \transposition bes
   d8 d16 d d8 f a8 a a8 a | bes8 g g d' d a a d, | 
   d8 d16 d d8 f a8 a a8 a | a8 g f e d4 r \break  
 }
 trumpetchorus = \relative c' {
+  \transposition bes
   d'4 d8 r16 a c8 a a r16 a | bes8 g g d' d a a4 |
   d4 d8 r16 a c8 a a a | a8 g f e d4 r  \break
 }
     
 trumpetstaff = \new Staff \with {
-      instrumentName = "Bb Trumpet" shortInstrumentName = "Tr"
+      instrumentName = "B♭ Trumpet" shortInstrumentName = "Tr"
     } <<
       \new Voice = "Trumpet" { 
         \clef "treble"
@@ -36,21 +39,23 @@ trumpetstaff = \new Staff \with {
         \key d \minor
         \numericTimeSignature
         \time 4/4
-        \trumpetpickup \trumpetverse \trumpetchorus  
+        \set Staff.midiInstrument = "trumpet"
+        \trumpetpickup 
+        \trumpetverse \trumpetchorus
+        \trumpetverse \trumpetchorus
       }
     >>
 
 % BASS
 basspickup = \relative c {
-  r1 
+  r1 r1 r1 r1 g8 f ees d c4 r 
 }
-bassverse = \relative c {
-  bes4. f8 bes4. bes8 | ges4. ges8 bes4. r8 |
-  bes4. f8 bes4. bes8 | f4 f bes4 r \break
+bassverse = \relative c, {
+  c4. bes8 c4 r | aes4. bes8 c4 r | 
+  c4. bes8 c4 r | g2 c | 
 }
-basschorus = \relative c' {
-  ges4. ges8 des4. des8 | ees4. ees8 bes4. r8 |
-  ges'4. ges8 des4. des8 | f,4 f bes4 r \break
+basschorus = \relative c {
+  aes2 ees f c aes'2 ees g, c
 }
 bassstaff = \new Staff \with {
       instrumentName = "Bass" shortInstrumentName = "Bs"
@@ -61,7 +66,8 @@ bassstaff = \new Staff \with {
         \key c \minor
         \numericTimeSignature
         \time 4/4
-        \basspickup \bassverse \basschorus
+        \set Staff.midiInstrument = "electric bass (finger)"
+        \basspickup \basschorus \bassverse
       }
     >>
     
@@ -76,9 +82,9 @@ drumpickup = \relative c {
 drumverse = \relative c {
    \drummode {
     << {
-      \repeat unfold 8 hh4
+      \repeat unfold 16 {hh8 hh hh hh hh hh hh hh}
     } \\ {
-      bd4 s sn s bd s sn s 
+      \repeat unfold 16 {bd4 sn bd sn} 
     } >>
   }
 }
@@ -87,7 +93,8 @@ drumchorus = \relative c' {
 drumstaff = \new DrumStaff \with {
       instrumentName = "Drum kit" shortInstrumentName = "Dr"
     } << {
-  \drumpickup \drumverse
+      \set Staff.midiInstrument = "rock drums"
+      \drumpickup \drumverse
   }
   >>
     
@@ -101,5 +108,8 @@ drumstaff = \new DrumStaff \with {
     \context { \Staff \RemoveEmptyStaves }
     \override Score.TimeSignature.
     break-visibility = #all-invisible
+  }
+  \midi {
+    \tempo 4 = 110
   }
 }
