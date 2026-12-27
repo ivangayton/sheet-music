@@ -13,9 +13,20 @@
 }
 
 trumpet_riff = \relative c'' {
-  r8 \appoggiatura e f r16 \appoggiatura e f r8 
-  aes,16 b c ees~ ees c f f |
-  r8 f ees16 f r8 \appoggiatura ees c'8 aes8 f4 | 
+  r8 \appoggiatura ees f r16 \appoggiatura ees f r8 
+  aes,16 bes c ees~ ees c f f |
+  r8 f ees16 f r8 \appoggiatura ees c'8 aes8 f4 
+}
+
+trumpet_comp = \relative c'' {
+  g4 r aes r | g4 r f r | f1 | aes'16 aes aes r16 r4 r2 
+}
+
+trumpet_comp_low_end = \relative c'' {
+  f1 | ees4 d c d8 f,~ | f4 r4 r2 | r1
+}
+trumpet_comp_high_end = \relative c'' {
+  f1 | ees4 d c d8 f~ | f1 | ees4 d c d8 r |
 }
 
 \score {
@@ -23,10 +34,16 @@ trumpet_riff = \relative c'' {
     \clef treble
     \numericTimeSignature
     \time 4/4
-    \key f \minor
+    \key c \minor
     r1 r1 r1 r1 \break
-    \trumpet_riff \break
-    \trumpet_riff
+    \repeat volta 2 {
+      \trumpet_riff
+      \trumpet_riff
+    } \break
+    \trumpet_comp
+    \trumpet_comp_low_end \break
+    \trumpet_comp
+    \trumpet_comp_high_end \break
   }
   \layout { }
   \midi { }
